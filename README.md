@@ -2,6 +2,15 @@
 
 Site institucional e base da plataforma de educação e serviços em Segurança e Saúde do Trabalho.
 
+## Ver o site sem instalar nada (GitHub Codespaces)
+
+1. No GitHub, abra este repositório e clique em **Code → Codespaces → Create codespace on main**.
+2. Aguarde a preparação (na primeira vez leva alguns minutos: as dependências são instaladas automaticamente).
+3. O site sobe sozinho. Quando aparecer o aviso da porta **3000**, clique em **Open in Browser**.
+   Se o aviso sumir, abra a aba **Portas (Ports)** e clique no ícone de globo da porta 3000.
+
+Para encerrar, feche a aba. Codespaces parados não consomem a cota de horas; apague os que não usar em github.com/codespaces.
+
 ## Rodando localmente
 
 ```bash

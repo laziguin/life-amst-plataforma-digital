@@ -1,0 +1,24 @@
+{
+  // Ambiente pronto para GitHub Codespaces: abre o projeto no navegador, sem instalar nada localmente.
+  "name": "Life AMST",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  // Instala as dependências uma vez, ao criar o ambiente.
+  "postCreateCommand": "npm ci",
+  // Sobe o site sempre que o ambiente abre.
+  "postAttachCommand": "npm run dev",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Site Life AMST",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["README.md"]
+    },
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "bradlc.vscode-tailwindcss"]
+    }
+  }
+}
