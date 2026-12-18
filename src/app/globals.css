@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+/*
+ * Life AMST — Design tokens
+ * Base escura com leve temperatura verde; verde reservado a ações e destaques.
+ * Os tokens semânticos abaixo são a única fonte de cor da interface.
+ */
+@theme {
+  /* Superfícies */
+  --color-bg: #0a0d0c;
+  --color-bg-subtle: #0e1311;
+  --color-surface: #131917;
+  --color-surface-raised: #19211e;
+  --color-surface-hover: #1e2824;
+
+  /* Bordas */
+  --color-line: #222b27;
+  --color-line-strong: #2f3b36;
+
+  /* Texto */
+  --color-fg: #f1f4f2;
+  --color-fg-muted: #a2aea8;
+  --color-fg-subtle: #75827c;
+  --color-fg-disabled: #4f5a55;
+
+  /* Marca */
+  --color-brand: #2ecf7f;
+  --color-brand-strong: #22b56d;
+  --color-brand-soft: #7fe5b1;
+  --color-brand-deep: #0f3d28;
+  --color-brand-ink: #04140c;
+
+  /* Estados */
+  --color-success: #2ecf7f;
+  --color-warning: #f0b445;
+  --color-warning-deep: #3a2c0d;
+  --color-danger: #f07070;
+  --color-danger-deep: #3d1616;
+
+  /* Tipografia */
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
+
+  --text-display: clamp(2.5rem, 1.6rem + 4.2vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(1.875rem, 1.4rem + 2vw, 3rem);
+  --text-headline--line-height: 1.08;
+  --text-headline--letter-spacing: -0.025em;
+
+  /* Raios */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Movimento */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise 700ms var(--ease-out-soft) both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-brand);
+    color: var(--color-brand-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@layer utilities {
+  /* Grade técnica de fundo, usada com parcimônia em áreas de destaque */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+}
+
+/* Respeita quem prefere menos movimento: remove animações e transições não essenciais */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.45);
+  }
+}
