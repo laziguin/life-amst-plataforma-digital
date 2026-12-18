@@ -1,0 +1,16 @@
+# Nada disto deve entrar no contexto de build da imagem
+node_modules
+.next
+.git
+.gitignore
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+Dockerfile
+.dockerignore
+docs
+deploy
+supabase
+*.md

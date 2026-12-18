@@ -13,7 +13,7 @@ Itens que **dependem da Life AMST** e não foram inventados. Onde aparecem no si
 | 5 | Por treinamento: **carga horária, modalidade(s), objetivos, conteúdo programático, público-alvo, requisitos, instrutor, preço, regras de certificação** | `src/content/courses.ts` | "A confirmar" / "Sob consulta" + aviso na página |
 | 6 | **Encarregado de dados (DPO)** e **prazo de retenção** dos dados dos formulários | `src/content/site.ts`, `/privacidade` | Política marcada "em revisão" |
 | 7 | **Revisão jurídica** da Política de Privacidade | `src/app/(site)/privacidade/page.tsx` | Aviso "documento em revisão" |
-| 8 | **Projeto Supabase** (URL + service role key) | `.env.local` / variáveis na Vercel | Formulários validam, mas informam que o envio online não está habilitado |
+| 8 | **Projeto Supabase** (URL + service role key) | `.env.local` / variáveis do servidor | Formulários validam, mas informam que o envio online não está habilitado |
 
 ## Conteúdo institucional
 
@@ -30,5 +30,5 @@ Itens que **dependem da Life AMST** e não foram inventados. Onde aparecem no si
 ## Decisões futuras (não bloqueiam a etapa 1)
 
 - Gateway de pagamento (ainda não contratado).
-- Domínio definitivo (`NEXT_PUBLIC_SITE_URL`).
+- Domínio definitivo (`NEXT_PUBLIC_SITE_URL`) e servidor/provedor de hospedagem (ver `docs/DEPLOY.md`).
 - Ferramenta de e-mail transacional para notificar a equipe sobre novas solicitações.

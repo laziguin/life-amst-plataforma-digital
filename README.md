@@ -23,9 +23,10 @@ npm run dev
 
 1. Crie um projeto no Supabase.
 2. Aplique `supabase/migrations/*.sql`.
-3. Defina `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (somente servidor) no `.env.local` ou na Vercel.
+3. Defina `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` (somente servidor) no `.env.local` ou nas variáveis de ambiente do servidor.
 
 ## Documentação
 
 - [Arquitetura](docs/ARCHITECTURE.md)
 - [Pendências de informação](docs/PENDENCIAS.md)
+- [Implantação em hospedagem própria](docs/DEPLOY.md)

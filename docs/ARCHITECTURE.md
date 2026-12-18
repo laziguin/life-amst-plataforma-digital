@@ -10,7 +10,7 @@
 | Validação | **Zod 4** | Mesmo esquema no cliente (feedback) e no servidor (autoridade) |
 | Ícones | **lucide-react** | Conjunto consistente, tree-shakeable |
 | Dados/Auth | **Supabase** (PostgreSQL, Auth, Storage) | Postgres relacional + RLS |
-| Hospedagem | **Vercel** | Integração nativa com Next.js |
+| Hospedagem | **Própria**: container Docker (Next.js `standalone`) atrás de proxy reverso | Controle da infraestrutura; nenhuma dependência de plataforma proprietária |
 
 Nenhuma biblioteca de componentes de terceiros: a UI é própria (`src/components/ui`).
 
@@ -37,6 +37,8 @@ src/
   content/                Conteúdo editorial versionado (substituível por banco)
   lib/                    Utilitários e clientes de infraestrutura (server-only quando aplicável)
 supabase/migrations/      SQL versionado
+deploy/                   Exemplos de infraestrutura (proxy reverso)
+Dockerfile                Imagem de produção
 docs/                     Arquitetura e pendências
 ```
 
@@ -51,6 +53,7 @@ docs/                     Arquitetura e pendências
 - **Modalidade por treinamento.** `Course.modalities` é uma lista explícita; vazio = "a definir". Nada presume EAD.
 - **Cache Components.** Páginas públicas são pré-renderizadas. Filtros do catálogo leem a URL no cliente dentro de `<Suspense>` (o fallback é a lista completa, indexável).
 - **404 de cursos inexistentes**: com Cache Components o Next envia status 200 + `noindex` (comportamento documentado). Se for necessário 404 real, validar o slug em `proxy.ts`.
+- **Hospedagem própria.** `output: "standalone"` gera um servidor Node mínimo; a imagem roda sem root, com `HEALTHCHECK` em `/api/health`. Detalhes em `docs/DEPLOY.md`.
 - **Acessibilidade**: skip link, `aria-current`, `aria-invalid`/`aria-describedby`, foco no primeiro erro, `aria-live` nos resultados, `prefers-reduced-motion` respeitado globalmente.
 
 ## Evolução prevista (não implementada)
@@ -84,4 +87,4 @@ Tabelas próprias `podcast_seasons`, `podcast_episodes`, `podcast_guests`, `epis
 ### Operação e LGPD
 - Log de auditoria para ações administrativas.
 - Política de retenção e rotina de anonimização de `leads`.
-- Rate limiting distribuído nos formulários (ex.: Upstash/Vercel KV) quando houver tráfego — o honeypot atual não substitui isso.
+- Rate limiting dos formulários: feito no proxy reverso (`deploy/nginx.conf.example`); com várias instâncias e sem proxy único, mover para um armazenamento compartilhado (ex.: Redis).
